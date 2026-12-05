@@ -41,7 +41,7 @@ function ViewerBlocked({ message }: { message: string }) {
             onClick={async () => {
               clearViewerCache();
               await authActions.signOut();
-              window.location.href = "/login";
+              window.location.href = `${import.meta.env.BASE_URL}login`;
             }}
             className="inline-flex h-10 items-center border border-line-strong px-4 font-mono text-[0.72rem] tracking-[0.12em] uppercase transition-colors hover:bg-secondary"
           >
