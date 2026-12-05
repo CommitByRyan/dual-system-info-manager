@@ -183,7 +183,9 @@ function LoginPage() {
               <div className="mt-7 border-t border-border pt-4">
                 <p className="font-mono text-[0.6rem] leading-relaxed tracking-[0.1em] text-muted-foreground">
                   {mode === "login"
-                    ? "首次使用请以管理员分配的账号登录"
+                    ? allowSelfSignup
+                      ? "首次使用可直接注册，首个账号自动成为管理员"
+                      : "首次使用请以管理员分配的账号登录"
                     : "注册后按角色自动进入对应工作区"}
                   <br />
                   {mode === "login"
