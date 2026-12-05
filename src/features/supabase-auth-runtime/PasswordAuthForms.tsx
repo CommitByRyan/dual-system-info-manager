@@ -83,3 +83,107 @@ export function PasswordLoginForm({ signIn, className }: PasswordLoginFormProps)
     <button type="submit" disabled={busy}>{busy ? '登录中…' : '登录'}</button>
   </form>;
 }
+
+export type PasswordSignUpFormProps = {
+  signUp: (values: { username: string; password: string }) => PromiseLike<{
+    data: unknown;
+    error: unknown;
+  }>;
+  className?: string;
+};
+
+/** 用户名密码自助注册；首个账号由数据库触发器提升为管理员。 */
+export function PasswordSignUpForm({ signUp, className }: PasswordSignUpFormProps) {
+  const { busy, feedback, execute } = useAuthSubmit();
+  const [values, setValues] = useState({ username: '', password: '', confirm: '' });
+  const [localError, setLocalError] = useState<string | null>(null);
+  const [state, setState] = useState<'idle' | 'submitted' | 'confirmation'>('idle');
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    setLocalError(null);
+
+    if (values.username.trim().length < 3) {
+      setLocalError('用户名至少 3 个字符');
+      return;
+    }
+    if (values.password.length < 6) {
+      setLocalError('密码至少 6 位');
+      return;
+    }
+    if (values.password !== values.confirm) {
+      setLocalError('两次输入的密码不一致');
+      return;
+    }
+
+    const data = (await execute('signUp', () =>
+      signUp({ username: values.username, password: values.password })
+    )) as { session?: unknown } | null;
+    if (data) setState(data.session ? 'submitted' : 'confirmation');
+  }
+
+  if (state === 'submitted') {
+    return <p role="status">注册成功，正在进入工作区…</p>;
+  }
+  if (state === 'confirmation') {
+    return (
+      <p role="status">
+        注册已提交。当前项目开启了邮箱确认，请先完成确认后再登录。
+      </p>
+    );
+  }
+
+  return (
+    <form className={className} onSubmit={onSubmit} aria-busy={busy}>
+      <fieldset disabled={busy}>
+        <label>
+          用户名
+          <input
+            name="username"
+            required
+            minLength={3}
+            autoComplete="username"
+            value={values.username}
+            onChange={(event) =>
+              setValues((current) => ({ ...current, username: event.target.value }))
+            }
+          />
+        </label>
+        <label>
+          密码
+          <input
+            name="password"
+            required
+            minLength={6}
+            type="password"
+            autoComplete="new-password"
+            value={values.password}
+            onChange={(event) =>
+              setValues((current) => ({ ...current, password: event.target.value }))
+            }
+          />
+        </label>
+        <label>
+          确认密码
+          <input
+            name="confirm"
+            required
+            minLength={6}
+            type="password"
+            autoComplete="new-password"
+            value={values.confirm}
+            onChange={(event) =>
+              setValues((current) => ({ ...current, confirm: event.target.value }))
+            }
+          />
+        </label>
+      </fieldset>
+      {localError && <p role="alert">{localError}</p>}
+      {feedback && <p role="alert">{feedback.message}</p>}
+      <button type="submit" disabled={busy}>
+        {busy ? '创建中…' : '创建账号'}
+      </button>
+    </form>
+  );
+}

@@ -74,6 +74,18 @@ const sharedActions = {
   signOut() {
     return supabase.auth.signOut();
   },
+  /** GitHub OAuth 由 Supabase Auth 完成回调；redirectTo 必须在该项目的 Redirect URLs 中。 */
+  signInWithGitHub(redirectTo?: string) {
+    const target =
+      redirectTo ?? `${window.location.origin}${import.meta.env.BASE_URL}`;
+    return supabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: target,
+        scopes: 'read:user user:email',
+      },
+    });
+  },
 };
 
 const basicAuthActions = {

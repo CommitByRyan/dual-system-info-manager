@@ -23,5 +23,13 @@ export { useAuthSubmit } from './useAuthSubmit';
 export { useRegistrationFlow } from './useRegistrationFlow';
 export type { RegistrationState, RegistrationFinalizationScope } from './useRegistrationFlow';
 
-export { PasswordRegistrationForm, PasswordLoginForm } from './PasswordAuthForms';
-export type { PasswordRegistrationFormProps, PasswordLoginFormProps } from './PasswordAuthForms';
+export {
+  PasswordRegistrationForm,
+  PasswordLoginForm,
+  PasswordSignUpForm,
+} from './PasswordAuthForms';
+export type {
+  PasswordRegistrationFormProps,
+  PasswordLoginFormProps,
+  PasswordSignUpFormProps,
+} from './PasswordAuthForms';
