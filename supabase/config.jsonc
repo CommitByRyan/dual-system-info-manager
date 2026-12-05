@@ -1,0 +1,13 @@
+{
+  "project_id": "dual-system-info-manager",
+  "auth": {
+    "site_url": "https://commitbyryan.github.io/dual-system-info-manager/",
+    "additional_redirect_urls": [
+      "https://commitbyryan.github.io/dual-system-info-manager/",
+      "http://localhost:3015/"
+    ],
+    "email": {
+      "enable_confirmations": false
+    }
+  }
+}

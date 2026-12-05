@@ -50,6 +50,7 @@ jobs:
           mkdir -p supabase
           cp -R ../migrations supabase/migrations
           cp -R ../functions supabase/functions
+          cp ../supabase/config.jsonc supabase/config.jsonc
       - name: Link project
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
@@ -57,25 +58,32 @@ jobs:
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           cd .supabase-work
-          supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+          supabase link --project-ref "$PROJECT_REF"
+      - name: Push auth configuration
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ inputs.project_ref || secrets.SUPABASE_PROJECT_ID }}
+        run: |
+          cd .supabase-work
+          supabase config push --remote="$PROJECT_REF" --yes
       - name: Push migrations
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
         run: |
           cd .supabase-work
-          supabase db push --include-all --password "$SUPABASE_DB_PASSWORD"
+          supabase db push --include-all --remote="$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
       - name: Deploy admin-account function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ inputs.project_ref || secrets.SUPABASE_PROJECT_ID }}
         run: |
           cd .supabase-work
-          supabase functions deploy admin-account --project-ref "$PROJECT_REF" --no-verify-jwt
+          supabase functions deploy admin-account --remote="$PROJECT_REF" --no-verify-jwt --yes
       - name: Deploy payment function
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           PROJECT_REF: ${{ inputs.project_ref || secrets.SUPABASE_PROJECT_ID }}
         run: |
           cd .supabase-work
-          supabase functions deploy payment --project-ref "$PROJECT_REF" --no-verify-jwt
+          supabase functions deploy payment --remote="$PROJECT_REF" --no-verify-jwt --yes

@@ -69,7 +69,7 @@ VITE_AUTH_GITHUB_ENABLED=true
 
 ## 首个管理员
 
-`migrations/20261205_120000_bootstrap_admin_and_github_auth.sql` 会在新用户创建时自动分配角色：
+`migrations/20261205120000_bootstrap_admin_and_github_auth.sql` 会在新用户创建时自动分配角色：
 
 - 数据库里还没有管理员时，第一个注册用户获得 `admin`
 - 已有管理员时，后续用户获得 `user`
