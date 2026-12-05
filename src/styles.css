@@ -1,0 +1,335 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.3rem;
+
+  --background: oklch(0.972 0.007 84);
+  --foreground: oklch(0.245 0.012 62);
+  --card: oklch(0.995 0.003 84);
+  --card-foreground: oklch(0.245 0.012 62);
+  --popover: oklch(0.995 0.003 84);
+  --popover-foreground: oklch(0.245 0.012 62);
+  --primary: oklch(0.545 0.152 38);
+  --primary-foreground: oklch(0.985 0.008 84);
+  --secondary: oklch(0.944 0.01 84);
+  --secondary-foreground: oklch(0.3 0.012 62);
+  --muted: oklch(0.944 0.01 84);
+  --muted-foreground: oklch(0.525 0.014 70);
+  --accent: oklch(0.93 0.028 62);
+  --accent-foreground: oklch(0.34 0.07 44);
+  --destructive: oklch(0.52 0.178 26);
+  --destructive-foreground: oklch(0.985 0.008 84);
+  --border: oklch(0.884 0.012 78);
+  --input: oklch(0.884 0.012 78);
+  --ring: oklch(0.545 0.152 38);
+
+  --ink: oklch(0.208 0.012 62);
+  --ink-soft: oklch(0.3 0.014 62);
+  --paper: oklch(0.995 0.003 84);
+  --signal: oklch(0.6 0.16 40);
+  --line-strong: oklch(0.8 0.014 78);
+}
+
+.dark {
+  --background: oklch(0.208 0.008 62);
+  --foreground: oklch(0.94 0.008 84);
+  --card: oklch(0.245 0.009 62);
+  --card-foreground: oklch(0.94 0.008 84);
+  --popover: oklch(0.245 0.009 62);
+  --popover-foreground: oklch(0.94 0.008 84);
+  --primary: oklch(0.7 0.14 42);
+  --primary-foreground: oklch(0.19 0.012 62);
+  --secondary: oklch(0.29 0.009 62);
+  --secondary-foreground: oklch(0.94 0.008 84);
+  --muted: oklch(0.29 0.009 62);
+  --muted-foreground: oklch(0.72 0.012 80);
+  --accent: oklch(0.33 0.03 50);
+  --accent-foreground: oklch(0.94 0.01 84);
+  --destructive: oklch(0.62 0.18 26);
+  --destructive-foreground: oklch(0.14 0.01 62);
+  --border: oklch(0.35 0.01 62);
+  --input: oklch(0.35 0.01 62);
+  --ring: oklch(0.7 0.14 42);
+
+  --ink: oklch(0.945 0.006 84);
+  --ink-soft: oklch(0.86 0.008 84);
+  --paper: oklch(0.255 0.009 62);
+  --signal: oklch(0.72 0.14 42);
+  --line-strong: oklch(0.44 0.011 62);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-signal: var(--signal);
+  --color-line-strong: var(--line-strong);
+
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-marquee: marquee 26s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: oklch(0.545 0.152 38 / 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .num-display {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  .paper-grain {
+    background-image:
+      radial-gradient(circle at 18% 12%, oklch(0.99 0.01 84 / 0.9), transparent 42%),
+      radial-gradient(circle at 82% 88%, oklch(0.93 0.02 70 / 0.55), transparent 46%),
+      linear-gradient(var(--background), var(--background));
+  }
+
+  .ledger-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--border) 0,
+      var(--border) 1px,
+      transparent 1px,
+      transparent 34px
+    );
+  }
+
+  .notice-strip {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--ink) 0,
+      var(--ink) 8px,
+      var(--ink-soft) 8px,
+      var(--ink-soft) 9px
+    );
+  }
+
+  /* 登录表单沿用平台密码表单结构，只做外观适配 */
+  .auth-panel form {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .auth-panel fieldset {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .auth-panel label {
+    display: grid;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .auth-panel input {
+    height: 3rem;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    padding: 0 0.9rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--foreground);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .auth-panel input::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.7;
+  }
+
+  .auth-panel input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px oklch(0.545 0.152 38 / 0.14);
+  }
+
+  .auth-panel button[type="submit"] {
+    height: 3.1rem;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--background);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+
+  .auth-panel button[type="submit"]:hover:not(:disabled) {
+    background: var(--primary);
+  }
+
+  .auth-panel button[type="submit"]:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .auth-panel button[type="submit"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .auth-panel [role="alert"] {
+    margin: 0;
+    border-left: 2px solid var(--destructive);
+    padding-left: 0.7rem;
+    color: var(--destructive);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
+/* ---- 移动端（H5）可用性兜底：只作用于 lg 断点以下 ---- */
+@media (max-width: 1023.98px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* 小字号下限：脚手架遗留的 9–11px 等宽标签在手机上提到 12px */
+  [class*="text-[0.5"],
+  [class*="text-[0.6"] {
+    font-size: 0.75rem !important;
+  }
+
+  /* 触屏没有 hover，按压必须有反馈 */
+  a:active,
+  button:active {
+    opacity: 0.72;
+  }
+
+  /* 顶部栏与底部内容避开刘海/手势条 */
+  .app-shell-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .app-shell-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* 横向导航：惯性滚动、隐藏滚动条、右侧渐隐提示还有内容 */
+  .nav-rail {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+
+  .nav-rail::-webkit-scrollbar {
+    display: none;
+  }
+}

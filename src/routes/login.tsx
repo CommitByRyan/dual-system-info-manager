@@ -1,0 +1,121 @@
+import { useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { AuthEntryGate, PasswordLoginForm, useAuth } from "@/features/supabase-auth-runtime";
+import { createAuthActions } from "@/features/supabase-auth-runtime";
+import { Brand } from "@/components/brand";
+
+const authActions = createAuthActions("basic_auth");
+
+export const Route = createFileRoute("/login")({
+  component: LoginPage,
+});
+
+const ACCOUNT_NOTES = [
+  { key: "01", label: "账号由管理员创建", detail: "不开放自助注册，初始密码由管理员下发" },
+  { key: "02", label: "角色自动分流", detail: "普通用户进入工作台，管理员进入管理端" },
+  { key: "03", label: "数据留在云端", detail: "信息条目与订阅链接随账号长期保留" },
+];
+
+function LoginPage() {
+  const { status } = useAuth();
+
+  useEffect(() => {
+    console.info("[login] 布局模式", {
+      viewportWidth: window.innerWidth,
+      introVisible: window.matchMedia("(min-width: 1024px)").matches,
+    });
+  }, []);
+
+  return (
+    <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink px-10 py-12 text-background lg:flex lg:px-14">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-[0.16]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)",
+            backgroundSize: "56px 56px",
+          }}
+        />
+        <div className="relative flex items-center justify-between">
+          <Brand inverse />
+          <span className="font-mono text-[0.6rem] tracking-[0.28em] text-background/50">SECURE ACCESS</span>
+        </div>
+
+        <div className="relative mt-14 max-w-xl">
+          <p className="font-mono text-[0.66rem] tracking-[0.3em] text-background/55 uppercase">
+            Information &amp; Subscription
+          </p>
+          <h1 className="mt-5 font-display text-[2.6rem] leading-[1.05] font-semibold tracking-tight sm:text-[3.6rem]">
+            信息归档
+            <span className="block text-background/45">订阅直达</span>
+          </h1>
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-background/65">
+            一个入口管理两类角色：用户在桌面维护自己的信息条目，管理员在后台统管账号、审阅内容并推送订阅链接。
+          </p>
+
+          <dl className="mt-10 grid gap-px border border-background/20 sm:grid-cols-3">
+            {ACCOUNT_NOTES.map((note) => (
+              <div key={note.key} className="border-background/15 bg-ink p-4 sm:border-r sm:last:border-r-0">
+                <dt className="font-mono text-[0.6rem] tracking-[0.2em] text-background/45">{note.key}</dt>
+                <dd className="mt-2 font-display text-sm font-medium text-background">{note.label}</dd>
+                <dd className="mt-1 text-[0.72rem] leading-relaxed text-background/55">{note.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <p className="relative mt-12 font-mono text-[0.6rem] tracking-[0.2em] text-background/40">
+          INFOHUB / 双端信息管理 · 所有数据存储于云端
+        </p>
+      </section>
+
+      <section className="paper-grain flex items-center justify-center px-5 py-10 sm:px-10">
+        <div className="w-full max-w-sm">
+          <AuthEntryGate
+            mode="login"
+            status={status}
+            authenticatedPath="/"
+            loadingFallback={
+              <div className="border border-border bg-card p-6">
+                <span className="label-mono">正在恢复登录状态</span>
+                <div className="mt-4 space-y-2">
+                  <div className="h-3 w-2/3 animate-pulse bg-secondary" />
+                  <div className="h-3 w-1/2 animate-pulse bg-secondary" />
+                </div>
+              </div>
+            }
+            errorFallback={
+              <div role="alert" className="border border-destructive/40 bg-card p-6 text-sm text-destructive">
+                登录状态加载失败，请刷新页面重试。
+              </div>
+            }
+          >
+            <div className="border border-line-strong bg-card p-6 shadow-[0_1px_0_0_var(--line-strong)] sm:p-8">
+              <p className="label-mono">Sign in / 登录</p>
+              <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-ink">
+                使用账号登录
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                用户名与密码由管理员分配。忘记密码请联系管理员重置。
+              </p>
+
+              <div className="auth-panel mt-7">
+                <PasswordLoginForm signIn={authActions.signIn} />
+              </div>
+
+              <div className="mt-7 border-t border-border pt-4">
+                <p className="font-mono text-[0.6rem] leading-relaxed tracking-[0.1em] text-muted-foreground">
+                  首次使用请以管理员分配的账号登录
+                  <br />
+                  登录后将按角色自动进入对应工作区
+                </p>
+              </div>
+            </div>
+          </AuthEntryGate>
+        </div>
+      </section>
+    </div>
+  );
+}

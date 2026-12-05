@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>信息管理平台</title>
+    <script>
+      // 仓库部署在 /dual-system-info-manager/ 子路径，保留一级路径段。
+      (function () {
+        var location = window.location;
+        var repoRoot = "/dual-system-info-manager";
+        location.replace(
+          location.protocol +
+            "//" +
+            location.hostname +
+            (location.port ? ":" + location.port : "") +
+            repoRoot +
+            "/?/" +
+            location.pathname
+              .slice(repoRoot.length + 1)
+              .replace(/&/g, "~and~") +
+            (location.search
+              ? "&" + location.search.slice(1).replace(/&/g, "~and~")
+              : "") +
+            location.hash,
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
