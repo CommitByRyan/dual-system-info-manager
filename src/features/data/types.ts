@@ -9,8 +9,7 @@ export type InfoEntry = {
   updatedAt: string;
 };
 
-export type SubscriptionPaymentStatus = "free" | "pending" | "paid";
-export type PaymentChannel = "wechat" | "alipay";
+export type SubscriptionPaymentStatus = "free";
 
 export type Subscription = {
   id: string;
@@ -39,8 +38,6 @@ export type AdminOverview = {
   users: AdminUserRow[];
   entryTotal: number;
   subscriptionTotal: number;
-  paidTotal: number;
-  pendingTotal: number;
 };
 
 export type UserDetail = {

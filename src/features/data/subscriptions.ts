@@ -3,7 +3,6 @@ import type { Subscription, SubscriptionInput, SubscriptionPaymentStatus } from 
 
 const SUB_COLUMNS = "id,user_id,title,url,amount,payment_status,paid_at,created_at";
 export const SUB_TITLE_MAX = 30;
-export const SUB_AMOUNT_MAX = 99999.99;
 
 type SubRow = {
   id: string;
@@ -29,24 +28,6 @@ function mapSub(row: SubRow): Subscription {
   };
 }
 
-/** 待支付订阅对普通用户隐藏链接，仅管理员视图可见 */
-export function isSubscriptionLocked(subscription: Subscription): boolean {
-  return subscription.paymentStatus === "pending";
-}
-
-/** 解析金额输入：留空 = 免费直发；填写则必须 >0 且最多两位小数 */
-export function parseSubscriptionAmount(raw: string): number | null {
-  const text = raw.trim();
-  if (!text) return null;
-  if (!/^\d+(\.\d{1,2})?$/.test(text)) {
-    throw new Error("金额格式不正确，最多两位小数，例如 9.9");
-  }
-  const value = Number(text);
-  if (!(value > 0)) throw new Error("金额需大于 0 元");
-  if (value > SUB_AMOUNT_MAX) throw new Error(`金额不能超过 ${SUB_AMOUNT_MAX} 元`);
-  return value;
-}
-
 export function validateSubscriptionInput(input: SubscriptionInput): SubscriptionInput {
   const title = input.title.trim();
   const url = input.url.trim();
@@ -61,7 +42,7 @@ export function validateSubscriptionInput(input: SubscriptionInput): Subscriptio
   } catch {
     throw new Error("请输入以 http:// 或 https:// 开头的链接");
   }
-  return { title, url, amount: input.amount };
+  return { title, url, amount: null };
 }
 
 export async function listSubscriptionsByUser(userId: string): Promise<Subscription[]> {
@@ -99,8 +80,8 @@ export async function pushSubscription(
       user_id: userId,
       title: payload.title,
       url: payload.url,
-      amount: payload.amount,
-      payment_status: payload.amount === null ? "free" : "pending",
+      amount: null,
+      payment_status: "free",
     })
     .select(SUB_COLUMNS)
     .single();
@@ -108,21 +89,6 @@ export async function pushSubscription(
   if (error) throw error;
   if (!data) throw new Error("订阅推送失败，请重试");
   return mapSub(data);
-}
-
-/** 管理员手动确认收款（线下转账 / 回调未达时的兜底） */
-export async function markSubscriptionPaid(id: string): Promise<void> {
-  const { data, error } = await supabase
-    .from("subscriptions")
-    .update({ payment_status: "paid", paid_at: new Date().toISOString() })
-    .eq("id", id)
-    .eq("payment_status", "pending")
-    .select("id");
-
-  if (error) throw error;
-  if (!data || data.length === 0) {
-    throw new Error("标记失败：该订阅可能已支付、免费或已被删除");
-  }
 }
 
 export async function deleteSubscription(id: string): Promise<void> {

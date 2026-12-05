@@ -1,8 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ActionButton, FieldLabel, inputClass } from "@/components/ui-kit";
 import { toUserMessage } from "@/features/data/errors";
-import { parseSubscriptionAmount, pushSubscription, SUB_TITLE_MAX } from "@/features/data/subscriptions";
-import { formatAmount } from "@/lib/format";
+import { pushSubscription, SUB_TITLE_MAX } from "@/features/data/subscriptions";
 import type { Subscription } from "@/features/data/types";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +19,7 @@ export function PushForm({
   compact?: boolean;
 }) {
   const [userId, setUserId] = useState(initialUserId ?? users[0]?.id ?? "");
-  const [values, setValues] = useState({ title: "", url: "", amount: "" });
+  const [values, setValues] = useState({ title: "", url: "" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -44,15 +43,10 @@ export function PushForm({
     setError(null);
     setNotice(null);
     try {
-      const amount = parseSubscriptionAmount(values.amount);
-      const created = await pushSubscription(userId, { ...values, amount });
+      const created = await pushSubscription(userId, { ...values, amount: null });
       const target = users.find((user) => user.id === userId)?.username ?? "该用户";
-      setNotice(
-        amount === null
-          ? `已推送给 ${target}`
-          : `已推送给 ${target}，${formatAmount(amount)} 待支付，付款后链接自动解锁`
-      );
-      setValues({ title: "", url: "", amount: "" });
+      setNotice(`已推送给 ${target}，用户已可查看链接`);
+      setValues({ title: "", url: "" });
       onPushed?.(created);
     } catch (cause) {
       setError(toUserMessage(cause, "推送失败，请稍后重试"));
@@ -111,27 +105,6 @@ export function PushForm({
         />
         <p className="font-mono text-[0.6rem] tracking-[0.08em] text-muted-foreground">
           需以 http:// 或 https:// 开头
-        </p>
-      </div>
-
-      <div className="space-y-1.5">
-        <FieldLabel htmlFor="push-amount">订阅金额（选填）</FieldLabel>
-        <div className="relative">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm text-muted-foreground">
-            ¥
-          </span>
-          <input
-            id="push-amount"
-            value={values.amount}
-            onChange={(event) => setValues((prev) => ({ ...prev, amount: event.target.value }))}
-            placeholder="例如 9.9"
-            className={`${inputClass} pl-7 num-display`}
-            autoComplete="off"
-            inputMode="decimal"
-          />
-        </div>
-        <p className="font-mono text-[0.6rem] tracking-[0.08em] text-muted-foreground">
-          留空 = 免费直发；填写后用户需扫码支付成功才能看到链接
         </p>
       </div>
 

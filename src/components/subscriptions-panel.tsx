@@ -1,8 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Check, Copy, ExternalLink, Lock, Trash2 } from "lucide-react";
-import { PaymentQrcodeDialog } from "@/components/payment-qrcode-dialog";
-import { formatDateTime, formatAmount, hostnameOf } from "@/lib/format";
-import { isSubscriptionLocked } from "@/features/data/subscriptions";
+import { Check, Copy, ExternalLink, Trash2 } from "lucide-react";
+import { formatDateTime, hostnameOf } from "@/lib/format";
 import type { Subscription } from "@/features/data/types";
 
 function CopyButton({ url }: { url: string }) {
@@ -42,19 +40,9 @@ function CopyButton({ url }: { url: string }) {
   );
 }
 
-function StatusBadge({ item }: { item: Subscription }) {
-  const tone =
-    item.paymentStatus === "paid"
-      ? "border-primary/40 bg-primary/10 text-primary"
-      : item.paymentStatus === "pending"
-        ? "border-amber-400/50 bg-amber-400/10 text-amber-700"
-        : "border-border bg-secondary text-muted-foreground";
-  const text =
-    item.paymentStatus === "paid"
-      ? `${formatAmount(item.amount)} 已收款`
-      : item.paymentStatus === "pending"
-        ? `${formatAmount(item.amount)} 待支付`
-        : "免费";
+function StatusBadge() {
+  const tone = "border-border bg-secondary text-muted-foreground";
+  const text = "免费";
   return (
     <span className={`inline-flex shrink-0 items-center rounded-full border px-2 py-0.5 font-mono text-[0.58rem] tracking-[0.08em] uppercase ${tone}`}>
       {text}
@@ -65,23 +53,18 @@ function StatusBadge({ item }: { item: Subscription }) {
 export function SubscriptionsPanel({
   subscriptions,
   onDelete,
-  viewerId,
-  onPaidChange,
+
   emptyTitle,
   emptyDescription,
   emptyAction,
 }: {
   subscriptions: Subscription[];
   onDelete?: (subscription: Subscription) => void;
-  /** 传入时按用户视角渲染：待支付项隐藏链接并提供扫码支付 */
-  viewerId?: string;
-  onPaidChange?: () => void;
+
   emptyTitle: string;
   emptyDescription: string;
   emptyAction?: ReactNode;
 }) {
-  const [paying, setPaying] = useState<Subscription | null>(null);
-
   if (subscriptions.length === 0) {
     return (
       <div className="rounded-sm border border-dashed border-line-strong bg-background/60 px-5 py-8 text-center">
@@ -99,25 +82,18 @@ export function SubscriptionsPanel({
     <>
       <ul className="divide-y divide-border rounded-sm border border-border bg-card">
         {subscriptions.map((item) => {
-          const locked = isSubscriptionLocked(item) && viewerId === item.userId;
           return (
             <li key={item.id} className="flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className={`h-1.5 w-1.5 rounded-full ${locked ? "bg-amber-500" : "bg-primary"}`}
+                    className="h-1.5 w-1.5 rounded-full bg-primary"
                     aria-hidden
                   />
                   <p className="truncate font-display text-sm font-semibold text-ink">{item.title}</p>
-                  <StatusBadge item={item} />
+                  <StatusBadge />
                 </div>
-                {locked ? (
-                  <p className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[0.72rem] text-muted-foreground">
-                    <Lock className="h-3 w-3" aria-hidden />
-                    付款成功后自动解锁链接
-                  </p>
-                ) : (
-                  <a
+                <a
                     href={item.url}
                     target="_blank"
                     rel="noreferrer noopener"
@@ -127,35 +103,21 @@ export function SubscriptionsPanel({
                     {hostnameOf(item.url)}
                     <span className="text-muted-foreground/60"> · {item.url}</span>
                   </a>
-                )}
                 <p className="mt-1 font-mono text-[0.6rem] tracking-[0.08em] text-muted-foreground/70">
                   推送于 {formatDateTime(item.createdAt)}
-                  {item.paymentStatus === "paid" && item.paidAt ? ` · 收款于 ${formatDateTime(item.paidAt)}` : ""}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
-                {locked ? (
-                  <button
-                    type="button"
-                    onClick={() => setPaying(item)}
-                    className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-ink px-3 font-mono text-[0.64rem] tracking-[0.1em] text-background uppercase transition-colors hover:bg-primary lg:h-8"
-                  >
-                    扫码支付 {formatAmount(item.amount)}
-                  </button>
-                ) : (
-                  <>
-                    <CopyButton url={item.url} />
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-ink px-2.5 font-mono text-[0.64rem] tracking-[0.1em] text-background uppercase transition-colors hover:bg-primary lg:h-8"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-                      打开
-                    </a>
-                  </>
-                )}
+                <CopyButton url={item.url} />
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-sm bg-ink px-2.5 font-mono text-[0.64rem] tracking-[0.1em] text-background uppercase transition-colors hover:bg-primary lg:h-8"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  打开
+                </a>
                 {onDelete ? (
                   <button
                     type="button"
@@ -171,16 +133,6 @@ export function SubscriptionsPanel({
           );
         })}
       </ul>
-
-      <PaymentQrcodeDialog
-        open={paying !== null}
-        subscription={paying}
-        onClose={() => setPaying(null)}
-        onPaid={() => {
-          setPaying(null);
-          onPaidChange?.();
-        }}
-      />
     </>
   );
 }

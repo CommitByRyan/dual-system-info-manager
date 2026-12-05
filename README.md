@@ -12,7 +12,7 @@
 - 管理员创建账号、修改用户名、重置密码
 - 普通用户维护自己的信息条目
 - 管理员向指定账号推送订阅链接
-- 待支付订阅对普通用户隐藏链接，支付确认后放行
+- 管理员推送后用户立即可见；收款由管理员线下处理后再推送
 - 首个注册账号自动成为管理员，避免空库无法建号
 - GitHub OAuth 登录（可选）与用户名密码登录并存
 
@@ -61,7 +61,7 @@ VITE_AUTH_GITHUB_ENABLED=true
    - `SUPABASE_ACCESS_TOKEN`
    - `SUPABASE_PROJECT_ID`
    - `SUPABASE_DB_PASSWORD`
-3. 手动运行 `Deploy Supabase` 工作流，它会执行 `migrations/` 并部署 `functions/admin-account`、`functions/payment`。
+3. 手动运行 `Deploy Supabase` 工作流，它会执行 `migrations/` 并部署 `functions/admin-account`。
 4. 在 Supabase Auth 的 URL Configuration 中把 Site URL 设为 Pages 地址，并加入同一个 Redirect URL。
 5. 如需 GitHub 登录，在 Auth Providers 中启用 GitHub，填入 GitHub OAuth App 的 Client ID / Secret，并设置 `VITE_AUTH_GITHUB_ENABLED=true`。
 

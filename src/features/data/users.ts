@@ -17,7 +17,7 @@ export async function loadAdminOverview(): Promise<AdminOverview> {
     supabase.from("profiles").select("id,username,created_at").order("created_at", { ascending: true }),
     supabase.from("user_roles").select("user_id,role"),
     supabase.from("info_entries").select("user_id"),
-    supabase.from("subscriptions").select("user_id,amount,payment_status"),
+    supabase.from("subscriptions").select("user_id"),
   ]);
 
   if (profilesResult.error) throw profilesResult.error;
@@ -34,16 +34,6 @@ export async function loadAdminOverview(): Promise<AdminOverview> {
   for (const row of subsResult.data ?? []) {
     subCount.set(row.user_id, (subCount.get(row.user_id) ?? 0) + 1);
   }
-  // 金额以分累加再除回，避免浮点误差（numeric 可能以字符串返回）
-  let paidCents = 0;
-  let pendingCents = 0;
-  for (const row of subsResult.data ?? []) {
-    if (row.amount === null || row.amount === undefined) continue;
-    const cents = Math.round(Number(row.amount) * 100);
-    if (row.payment_status === "paid") paidCents += cents;
-    else if (row.payment_status === "pending") pendingCents += cents;
-  }
-
   const users: AdminUserRow[] = (profilesResult.data ?? []).map((row) => ({
     id: row.id,
     username: row.username,
@@ -57,8 +47,6 @@ export async function loadAdminOverview(): Promise<AdminOverview> {
     users,
     entryTotal: entriesResult.data?.length ?? 0,
     subscriptionTotal: subsResult.data?.length ?? 0,
-    paidTotal: paidCents / 100,
-    pendingTotal: pendingCents / 100,
   };
 }
 

@@ -162,8 +162,6 @@ export function UserWorkspace({ viewer }: { viewer: Viewer }) {
           {state.phase === "ready" ? (
             <SubscriptionsPanel
               subscriptions={subscriptions}
-              viewerId={viewer.id}
-              onPaidChange={reload}
               emptyTitle="还没有收到订阅"
               emptyDescription="订阅链接由管理员推送。收到后会出现在这里，可直接复制或打开。"
             />
