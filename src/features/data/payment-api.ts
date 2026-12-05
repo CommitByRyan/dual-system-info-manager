@@ -1,4 +1,4 @@
-import { projectUrlId, supabase, supabaseUrl } from "@/supabase/client";
+import { projectUrlId, supabase, supabaseAnonKey, supabaseUrl } from "@/supabase/client";
 import type { PaymentChannel, SubscriptionPaymentStatus } from "./types";
 
 export type PaymentOrderResult = {
@@ -17,6 +17,7 @@ async function callPayment(body: Record<string, unknown>): Promise<PaymentOrderR
     headers: {
       "Content-Type": "application/json",
       ...(session ? { Authorization: `Bearer ${session.access_token}` } : {}),
+      apikey: supabaseAnonKey,
       "OneDay-App-Id": projectUrlId,
     },
     body: JSON.stringify(body),

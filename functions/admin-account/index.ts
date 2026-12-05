@@ -4,11 +4,17 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const functionName = 'admin-account';
 const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, oneday-app-id',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Max-Age': '86400',
+};
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { 'Content-Type': 'application/json' },
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   });
 }
 
@@ -52,6 +58,7 @@ function toFriendlyAuthError(message: string): string {
 
 Deno.serve(async (req) => {
   const requestId = crypto.randomUUID().slice(0, 8);
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: '只支持 POST 请求' }, 405);
 
   const url = Deno.env.get('SUPABASE_URL');

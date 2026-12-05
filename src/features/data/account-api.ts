@@ -1,4 +1,4 @@
-import { projectUrlId, supabase, supabaseUrl } from "@/supabase/client";
+import { projectUrlId, supabase, supabaseAnonKey, supabaseUrl } from "@/supabase/client";
 
 type AdminAction = "create-user" | "update-username" | "reset-password";
 
@@ -22,6 +22,7 @@ async function callAdminAccount(payload: CallPayload): Promise<CallResult> {
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
+      apikey: supabaseAnonKey,
       "OneDay-App-Id": projectUrlId,
     },
     body: JSON.stringify(payload),

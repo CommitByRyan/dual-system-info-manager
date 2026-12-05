@@ -4,7 +4,13 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const fn = "payment";
-const jsonHeaders = { "Content-Type": "application/json" };
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, oneday-app-id",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Max-Age": "86400",
+};
+const jsonHeaders = { ...corsHeaders, "Content-Type": "application/json" };
 
 const supabaseAdmin = createClient(
   Deno.env.get("SUPABASE_URL")!,
@@ -330,6 +336,7 @@ async function handleAlipayNotify(req: Request): Promise<Response> {
 // ---------- 入口 ----------
 Deno.serve(async (req) => {
   const requestId = crypto.randomUUID().slice(0, 8);
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   try {
     const notify = new URL(req.url).searchParams.get("notify");
     if (notify === "wechat") return await handleWechatNotify(req);
