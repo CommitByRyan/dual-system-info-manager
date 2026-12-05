@@ -26,7 +26,7 @@ export function toUserMessage(error: unknown, fallback = "操作失败，请稍�
   if (lower.includes("fetch") || lower.includes("network") || lower.includes("timeout")) {
     return "网络连接异常，请检查网络后重试";
   }
-  if (raw.startsWith("信息") || raw.startsWith("账号") || raw.startsWith("链接") || raw.startsWith("密码")) {
+  if (raw.startsWith("信息") || raw.startsWith("账号") || raw.startsWith("链接") || raw.startsWith("密码") || raw.startsWith("请输入")) {
     return raw;
   }
   return fallback;
