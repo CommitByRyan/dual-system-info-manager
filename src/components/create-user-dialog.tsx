@@ -65,7 +65,7 @@ export function CreateUserDialog({
             <DialogTitle className="font-display text-xl font-semibold text-ink">创建用户账号</DialogTitle>
             <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
               {allowSelfSignup
-                ? "对方也可以在登录页自助注册；这里可直接创建账号并下发初始密码。"
+                ? "对方也可以在独立注册页创建普通账号；这里可直接创建账号并下发初始密码。"
                 : "系统不开放自助注册，请把用户名与初始密码交给对方，登录后即可使用工作台。"}
             </DialogDescription>
           </DialogHeader>

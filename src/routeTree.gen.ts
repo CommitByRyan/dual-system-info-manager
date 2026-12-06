@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MeRouteImport } from './routes/me'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AdminPushRouteImport } from './routes/admin_.push'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin_.users.$userId'
 
@@ -36,6 +37,11 @@ const MeRoute = MeRouteImport.update({
   path: '/me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPushRoute = AdminPushRouteImport.update({
   id: '/admin_/push',
   path: '/admin/push',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/register': typeof RegisterRoute
   '/admin/push': typeof AdminPushRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/register': typeof RegisterRoute
   '/admin/push': typeof AdminPushRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/me': typeof MeRoute
+  '/register': typeof RegisterRoute
   '/admin_/push': typeof AdminPushRoute
   '/admin_/users/$userId': typeof AdminUsersUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/admin' | '/login' | '/me' | '/admin/push' | '/admin/users/$userId'
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/me'
+    | '/register'
+    | '/admin/push'
+    | '/admin/users/$userId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/login' | '/me' | '/admin/push' | '/admin/users/$userId'
+  to:
+    | '/'
+    | '/admin'
+    | '/login'
+    | '/me'
+    | '/register'
+    | '/admin/push'
+    | '/admin/users/$userId'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/login'
     | '/me'
+    | '/register'
     | '/admin_/push'
     | '/admin_/users/$userId'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   LoginRoute: typeof LoginRoute
   MeRoute: typeof MeRoute
+  RegisterRoute: typeof RegisterRoute
   AdminPushRoute: typeof AdminPushRoute
   AdminUsersUserIdRoute: typeof AdminUsersUserIdRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin_/push': {
       id: '/admin_/push'
       path: '/admin/push'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   LoginRoute: LoginRoute,
   MeRoute: MeRoute,
+  RegisterRoute: RegisterRoute,
   AdminPushRoute: AdminPushRoute,
   AdminUsersUserIdRoute: AdminUsersUserIdRoute,
 }

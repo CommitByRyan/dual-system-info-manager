@@ -1,16 +1,21 @@
-import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Github } from "lucide-react";
 import {
   AuthEntryGate,
   PasswordLoginForm,
-  PasswordSignUpForm,
   useAuth,
 } from "@/features/supabase-auth-runtime";
 import { createAuthActions } from "@/features/supabase-auth-runtime";
 import { Brand } from "@/components/brand";
 
 const authActions = createAuthActions("basic_auth");
+
+const SELF_SIGNUP_NOTES = [
+  { key: "01", label: "普通账号独立注册", detail: "没有账号可自行创建普通账号" },
+  { key: "02", label: "角色自动分流", detail: "普通用户进入工作台，管理员进入管理端" },
+  { key: "03", label: "管理员账号内置", detail: "管理员账号由系统预置，不通过公开注册创建" },
+];
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
@@ -26,14 +31,7 @@ function LoginPage() {
   const { status } = useAuth();
   const allowSelfSignup = import.meta.env.VITE_ALLOW_SELF_SIGNUP === "true";
   const githubEnabled = import.meta.env.VITE_AUTH_GITHUB_ENABLED === "true";
-  const [mode, setMode] = useState<"login" | "register">("login");
-  const accountNotes = allowSelfSignup
-    ? [
-        { key: "01", label: "首个账号即管理员", detail: "首位注册用户自动获得管理权限" },
-        { key: "02", label: "角色自动分流", detail: "普通用户进入工作台，管理员进入管理端" },
-        { key: "03", label: "数据留在云端", detail: "信息条目与订阅链接随账号长期保留" },
-      ]
-    : ACCOUNT_NOTES;
+  const accountNotes = allowSelfSignup ? SELF_SIGNUP_NOTES : ACCOUNT_NOTES;
 
   useEffect(() => {
     console.info("[login] 布局模式", {
@@ -109,18 +107,14 @@ function LoginPage() {
             }
           >
             <div className="border border-line-strong bg-card p-6 shadow-[0_1px_0_0_var(--line-strong)] sm:p-8">
-              <p className="label-mono">
-                {mode === "login" ? "Sign in / 登录" : "Sign up / 注册"}
-              </p>
+              <p className="label-mono">Sign in / 登录</p>
               <h2 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-ink">
-                {mode === "login" ? "使用账号登录" : "创建你的账号"}
+                使用账号登录
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {mode === "login"
-                  ? allowSelfSignup
-                    ? "可自助注册，也可使用管理员分配的账号登录。忘记密码请联系管理员重置。"
-                    : "用户名与密码由管理员分配。忘记密码请联系管理员重置。"
-                  : "首个注册账号自动成为管理员；后续账号可由管理员创建。"}
+                {allowSelfSignup
+                  ? "使用用户名和密码登录；没有账号可以前往独立注册页创建普通账号。"
+                  : "用户名与密码由管理员分配。忘记密码请联系管理员重置。"}
               </p>
 
               {githubEnabled && (
@@ -144,53 +138,26 @@ function LoginPage() {
               )}
 
               {allowSelfSignup && (
-                <div className="mt-6 grid grid-cols-2 border border-border p-1">
-                  <button
-                    type="button"
-                    aria-pressed={mode === "login"}
-                    onClick={() => setMode("login")}
-                    className={`h-9 font-mono text-[0.68rem] tracking-[0.12em] uppercase transition-colors ${
-                      mode === "login"
-                        ? "bg-ink text-background"
-                        : "text-muted-foreground hover:bg-secondary"
-                    }`}
-                  >
-                    登录
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={mode === "register"}
-                    onClick={() => setMode("register")}
-                    className={`h-9 font-mono text-[0.68rem] tracking-[0.12em] uppercase transition-colors ${
-                      mode === "register"
-                        ? "bg-ink text-background"
-                        : "text-muted-foreground hover:bg-secondary"
-                    }`}
-                  >
-                    注册
-                  </button>
-                </div>
+                <Link
+                  to="/register"
+                  className="mt-6 flex h-11 items-center justify-between border border-line-strong px-3 font-mono text-[0.68rem] tracking-[0.1em] uppercase transition-colors hover:border-ink hover:text-primary"
+                >
+                  <span>还没有账号？</span>
+                  <span>独立注册 →</span>
+                </Link>
               )}
 
               <div className="auth-panel mt-7">
-                {mode === "login" ? (
-                  <PasswordLoginForm signIn={authActions.signIn} />
-                ) : (
-                  <PasswordSignUpForm signUp={authActions.signUp} />
-                )}
+                <PasswordLoginForm signIn={authActions.signIn} />
               </div>
 
               <div className="mt-7 border-t border-border pt-4">
                 <p className="font-mono text-[0.6rem] leading-relaxed tracking-[0.1em] text-muted-foreground">
-                  {mode === "login"
-                    ? allowSelfSignup
-                      ? "首次使用可直接注册，首个账号自动成为管理员"
-                      : "首次使用请以管理员分配的账号登录"
-                    : "注册后按角色自动进入对应工作区"}
+                  {allowSelfSignup
+                    ? "普通账号可独立注册；管理员账号由系统内置"
+                    : "首次使用请以管理员分配的账号登录"}
                   <br />
-                  {mode === "login"
-                    ? "登录后将按角色自动进入对应工作区"
-                    : "首个账号拥有管理权限，可继续创建其他账号"}
+                  登录后将按角色自动进入对应工作区
                 </p>
               </div>
             </div>

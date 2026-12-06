@@ -13,7 +13,7 @@
 - 普通用户维护自己的信息条目
 - 管理员向指定账号推送订阅链接
 - 管理员推送后用户立即可见；收款由管理员线下处理后再推送
-- 首个注册账号自动成为管理员，避免空库无法建号
+- 普通账号独立注册，公开注册页不展示管理员引导
 - GitHub OAuth 登录（可选）与用户名密码登录并存
 
 ## 技术栈
@@ -65,17 +65,11 @@ VITE_AUTH_GITHUB_ENABLED=true
 4. 在 Supabase Auth 的 URL Configuration 中把 Site URL 设为 Pages 地址，并加入同一个 Redirect URL。
 5. 如需 GitHub 登录，在 Auth Providers 中启用 GitHub，填入 GitHub OAuth App 的 Client ID / Secret，并设置 `VITE_AUTH_GITHUB_ENABLED=true`。
 
-如果使用用户名密码自助注册，需要在 Auth 设置中关闭邮箱确认，或配置可用的 SMTP；当前登录名使用 `username@meoo.local` 形式的内部邮箱。
+如果使用用户名密码独立注册，需要在 Auth 设置中关闭邮箱确认，或配置可用的 SMTP；当前登录名使用 `username@meoo.local` 形式的内部邮箱。
 
-## 首个管理员
+## 内置管理员
 
-`migrations/20261205120000_bootstrap_admin_and_github_auth.sql` 会在新用户创建时自动分配角色：
-
-- 数据库里还没有管理员时，第一个注册用户获得 `admin`
-- 已有管理员时，后续用户获得 `user`
-- 已有数据但缺少管理员时，迁移会把最早创建的账号补成管理员
-
-管理员登录后进入 `/admin`，可以继续创建其他账号、推送订阅。
+管理员账号由数据库迁移预置，公开注册页只创建普通用户。管理员登录后进入 `/admin`，可以继续创建其他账号、推送订阅。
 
 ## CI 与安全
 

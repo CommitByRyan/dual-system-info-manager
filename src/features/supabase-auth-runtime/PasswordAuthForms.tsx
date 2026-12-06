@@ -92,7 +92,7 @@ export type PasswordSignUpFormProps = {
   className?: string;
 };
 
-/** 用户名密码自助注册；首个账号由数据库触发器提升为管理员。 */
+/** 用户名密码独立注册；新账号默认是普通用户。 */
 export function PasswordSignUpForm({ signUp, className }: PasswordSignUpFormProps) {
   const { busy, feedback, execute } = useAuthSubmit();
   const [values, setValues] = useState({ username: '', password: '', confirm: '' });
