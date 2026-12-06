@@ -35,7 +35,6 @@ export function AdminUsersPage({ viewer }: { viewer: Viewer }) {
     <ConsoleShell viewer={viewer} nav={ADMIN_NAV}>
       <div className="space-y-7">
         <PageIntro
-          eyebrow="Admin console / 管理端"
           title="用户总览"
           description="查看全部账号的信息与订阅状态，创建新用户，或进入用户详情代改内容与推送订阅。"
           actions={
@@ -74,7 +73,6 @@ export function AdminUsersPage({ viewer }: { viewer: Viewer }) {
         <section className="space-y-3">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="label-mono">Directory</p>
               <h2 className="mt-1 font-display text-xl font-semibold text-ink">用户列表</h2>
             </div>
             <div className="relative w-full sm:w-64">

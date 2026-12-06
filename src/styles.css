@@ -133,12 +133,32 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    caret-color: var(--primary);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
     background: oklch(0.545 0.152 38 / 0.18);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--background);
+    border-radius: 999px;
+    background: var(--line-strong);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
   }
 
   :focus-visible {
@@ -246,6 +266,15 @@
     outline: none;
     border-color: var(--primary);
     box-shadow: 0 0 0 3px oklch(0.545 0.152 38 / 0.14);
+  }
+
+  .auth-panel input:hover:not(:disabled) {
+    border-color: var(--line-strong);
+  }
+
+  .auth-panel input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
   }
 
   .auth-panel button[type="submit"] {

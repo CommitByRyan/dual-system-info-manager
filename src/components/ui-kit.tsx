@@ -8,7 +8,7 @@ export function PageIntro({
   description,
   actions,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
@@ -16,10 +16,12 @@ export function PageIntro({
   return (
     <header className="flex flex-col gap-5 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div className="space-y-2.5">
-        <p className="label-mono flex items-center gap-2">
-          <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
-          {eyebrow}
-        </p>
+        {eyebrow ? (
+          <p className="label-mono flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 bg-primary" aria-hidden />
+            {eyebrow}
+          </p>
+        ) : null}
         <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight text-ink sm:text-[2.1rem]">
           {title}
         </h1>
@@ -35,8 +37,8 @@ export function PageIntro({
 type Tone = "solid" | "ghost" | "danger" | "quiet";
 
 const toneClass: Record<Tone, string> = {
-  solid: "bg-ink text-background hover:bg-primary",
-  ghost: "border border-line-strong bg-transparent text-foreground hover:border-ink hover:bg-secondary",
+  solid: "bg-ink text-background hover:bg-primary active:bg-ink active:translate-y-px",
+  ghost: "border border-line-strong bg-transparent text-foreground hover:border-ink hover:bg-secondary active:translate-y-px",
   danger:
     "border border-destructive/40 bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground",
   quiet: "text-muted-foreground hover:text-foreground",
@@ -179,4 +181,4 @@ export function FieldLabel({ htmlFor, children }: { htmlFor: string; children: R
 }
 
 export const inputClass =
-  "h-11 w-full rounded-sm border border-line-strong bg-card px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15";
+  "h-11 w-full rounded-sm border border-line-strong bg-card px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-ink/60 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-55";

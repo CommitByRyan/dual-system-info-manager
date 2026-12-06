@@ -41,8 +41,8 @@ function LoginPage() {
   }, []);
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink px-10 py-12 text-background lg:flex lg:px-14">
+    <div className="grid min-h-dvh lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="relative hidden flex-col justify-between overflow-hidden bg-ink px-10 py-12 text-background lg:flex lg:px-14 lg:py-10">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 opacity-[0.16]"
@@ -57,7 +57,7 @@ function LoginPage() {
           <span className="font-mono text-[0.6rem] tracking-[0.28em] text-background/50">SECURE ACCESS</span>
         </div>
 
-        <div className="relative mt-14 max-w-xl">
+        <div className="relative mt-10 max-w-xl lg:mt-0">
           <p className="font-mono text-[0.66rem] tracking-[0.3em] text-background/55 uppercase">
             Information &amp; Subscription
           </p>
@@ -65,27 +65,27 @@ function LoginPage() {
             信息归档
             <span className="block text-background/45">订阅直达</span>
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-background/65">
+          <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-background/70">
             一个入口管理两类角色：用户在桌面维护自己的信息条目，管理员在后台统管账号、审阅内容并推送订阅链接。
           </p>
 
-          <dl className="mt-10 grid gap-px border border-background/20 sm:grid-cols-3">
+          <dl className="mt-8 grid gap-px border border-background/20 sm:grid-cols-3">
             {accountNotes.map((note) => (
-              <div key={note.key} className="border-background/15 bg-ink p-4 sm:border-r sm:last:border-r-0">
-                <dt className="font-mono text-[0.6rem] tracking-[0.2em] text-background/45">{note.key}</dt>
-                <dd className="mt-2 font-display text-sm font-medium text-background">{note.label}</dd>
-                <dd className="mt-1 text-[0.72rem] leading-relaxed text-background/55">{note.detail}</dd>
+              <div key={note.key} className="border-background/15 bg-ink p-5 sm:border-r sm:last:border-r-0">
+                <dt className="font-mono text-[0.65rem] tracking-[0.2em] text-background/50">{note.key}</dt>
+                <dd className="mt-2.5 font-display text-base font-medium text-background">{note.label}</dd>
+                <dd className="mt-1.5 text-[0.82rem] leading-relaxed text-background/65">{note.detail}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <p className="relative mt-12 font-mono text-[0.6rem] tracking-[0.2em] text-background/40">
+        <p className="relative mt-8 font-mono text-[0.62rem] tracking-[0.2em] text-background/45">
           INFOHUB / 双端信息管理 · 所有数据存储于云端
         </p>
       </section>
 
-      <section className="paper-grain flex items-center justify-center px-5 py-10 sm:px-10">
+      <section className="paper-grain flex items-start justify-center px-5 py-10 sm:items-center sm:px-10 sm:py-12">
         <div className="w-full max-w-sm">
           <AuthEntryGate
             mode="login"

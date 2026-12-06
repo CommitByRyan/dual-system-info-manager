@@ -21,7 +21,6 @@ export function AdminPushPage({ viewer }: { viewer: Viewer }) {
     <ConsoleShell viewer={viewer} nav={ADMIN_NAV}>
       <div className="space-y-7">
         <PageIntro
-          eyebrow="Push / 订阅下发"
           title="推送订阅链接"
           description="选择接收用户，填写链接名称与完整网址。推送后用户立即可见。"
         />
