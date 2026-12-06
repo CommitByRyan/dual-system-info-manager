@@ -58,12 +58,12 @@ export function CreateUserDialog({
         }
       }}
     >
-      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto rounded-sm border border-line-strong p-0">
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+      <DialogContent className="max-h-[90vh] max-w-md overflow-y-auto border border-line-strong bg-card p-0 shadow-[0_30px_80px_rgb(18_20_19_/_0.28)]">
+        <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-7">
           <DialogHeader className="space-y-1.5 text-left">
             <p className="label-mono">NEW USER / 新建</p>
             <DialogTitle className="font-display text-xl font-semibold text-ink">创建用户账号</DialogTitle>
-            <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
+            <DialogDescription className="text-sm leading-relaxed text-archive-green">
               {allowSelfSignup
                 ? "对方也可以在独立注册页创建普通账号；这里可直接创建账号并下发初始密码。"
                 : "系统不开放自助注册，请把用户名与初始密码交给对方，登录后即可使用工作台。"}
@@ -98,7 +98,7 @@ export function CreateUserDialog({
           </div>
 
           {error ? (
-            <p role="alert" className="border-l-2 border-destructive pl-2 text-sm text-destructive">
+            <p role="alert" className="border border-destructive/35 bg-destructive/5 px-3 py-2 text-sm leading-relaxed text-destructive">
               {error}
             </p>
           ) : null}

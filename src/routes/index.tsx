@@ -10,7 +10,7 @@ function Waiting() {
   return (
     <div className="paper-grain flex min-h-screen items-center justify-center">
       <div className="flex items-center gap-2">
-        <span className="h-2 w-2 animate-pulse bg-primary" aria-hidden />
+        <span className="h-2 w-2 animate-pulse bg-signal" aria-hidden />
         <span className="label-mono">正在进入工作区</span>
       </div>
     </div>
@@ -32,7 +32,7 @@ function ViewerBlocked({ message }: { message: string }) {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex h-10 items-center bg-ink px-4 font-mono text-[0.72rem] tracking-[0.12em] text-background uppercase transition-colors hover:bg-primary"
+            className="inline-flex h-11 items-center bg-ink px-4 font-mono text-[0.7rem] tracking-[0.12em] text-background uppercase transition-colors hover:bg-signal"
           >
             刷新重试
           </button>

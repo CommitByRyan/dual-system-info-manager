@@ -17,8 +17,8 @@ export function PushSubscriptionDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={(next) => (!next ? onClose() : undefined)}>
-      <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto rounded-sm border border-line-strong p-0">
-        <div className="space-y-5 p-6">
+      <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto border border-line-strong bg-card p-0 shadow-[0_30px_80px_rgb(18_20_19_/_0.28)]">
+        <div className="space-y-5 p-6 sm:p-7">
           <DialogHeader className="space-y-1.5 text-left">
             <p className="label-mono">PUSH / 推送</p>
             <DialogTitle className="font-display text-xl font-semibold text-ink">推送订阅链接</DialogTitle>

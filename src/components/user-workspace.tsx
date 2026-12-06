@@ -75,7 +75,7 @@ export function UserWorkspace({ viewer }: { viewer: Viewer }) {
 
   return (
     <ConsoleShell viewer={viewer} nav={USER_NAV}>
-      <div className="space-y-7">
+      <div className="space-y-8">
         <PageIntro
           eyebrow={`${greeting} / ${viewer.username}`}
           title="我的工作台"
@@ -89,30 +89,30 @@ export function UserWorkspace({ viewer }: { viewer: Viewer }) {
         />
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <StatCard label="我的信息" value={entries.length} hint="按更新时间倒序" accent />
-          <StatCard label="我的订阅" value={subscriptions.length} hint="管理员推送的链接" />
+          <StatCard index="A" label="我的信息" value={entries.length} hint="按更新时间倒序" accent />
+          <StatCard index="B" label="我的订阅" value={subscriptions.length} hint="管理员推送的链接" />
         </div>
 
         {notice ? (
-          <div role="status" className="flex items-center justify-between border-l-2 border-primary bg-primary/5 px-3 py-2">
-            <span className="font-mono text-[0.68rem] tracking-[0.08em] text-primary">{notice}</span>
+          <div role="status" className="flex items-center justify-between border border-signal/35 bg-signal/5 px-4 py-3">
+            <span className="font-mono text-[0.64rem] tracking-[0.08em] text-signal-text">{notice}</span>
             <button
               type="button"
               onClick={() => setNotice(null)}
-              className="font-mono text-[0.62rem] tracking-[0.12em] text-muted-foreground uppercase hover:text-foreground"
+              className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase hover:text-foreground"
             >
               关闭
             </button>
           </div>
         ) : null}
 
-        <section className="space-y-3">
+        <section className="space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="label-mono">Section 01</p>
-              <h2 className="mt-1 font-display text-xl font-semibold text-ink">我的信息</h2>
+              <p className="label-mono">Section A / 信息</p>
+              <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-ink">我的信息</h2>
             </div>
-            <span className="font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground">
+            <span className="font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground">
               {entries.length} 条记录
             </span>
           </div>
@@ -131,7 +131,7 @@ export function UserWorkspace({ viewer }: { viewer: Viewer }) {
                 }
               />
             ) : (
-              <div className="overflow-hidden rounded-sm border border-border">
+              <div className="border border-line-strong bg-card/60">
                 {entries.map((entry, index) => (
                   <EntryCard
                     key={entry.id}
@@ -146,13 +146,13 @@ export function UserWorkspace({ viewer }: { viewer: Viewer }) {
           ) : null}
         </section>
 
-        <section className="space-y-3">
+        <section className="space-y-4">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="label-mono">Section 02</p>
-              <h2 className="mt-1 font-display text-xl font-semibold text-ink">我的订阅</h2>
+              <p className="label-mono">Section B / 订阅</p>
+              <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-ink">我的订阅</h2>
             </div>
-            <span className="font-mono text-[0.62rem] tracking-[0.1em] text-muted-foreground">
+            <span className="font-mono text-[0.58rem] tracking-[0.1em] text-muted-foreground">
               {subscriptions.length} 条链接
             </span>
           </div>

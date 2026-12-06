@@ -37,7 +37,7 @@ function RouteFallbackCard({
     <div className="paper-grain flex min-h-screen items-center justify-center px-6">
       <div
         role="alert"
-        className="w-full max-w-md border border-line-strong bg-card p-7"
+        className="w-full max-w-md border border-line-strong bg-card p-7 shadow-[0_24px_64px_rgb(18_20_19_/_0.12)]"
       >
         <p className="label-mono text-destructive">{label}</p>
         <h1 className="mt-3 font-display text-2xl font-semibold text-ink">{title}</h1>
@@ -46,14 +46,14 @@ function RouteFallbackCard({
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex h-10 items-center bg-ink px-4 font-mono text-[0.72rem] tracking-[0.12em] text-background uppercase transition-colors hover:bg-primary"
+            className="inline-flex h-11 items-center bg-ink px-4 font-mono text-[0.7rem] tracking-[0.12em] text-background uppercase transition-colors hover:bg-signal"
           >
             重试
           </button>
           <button
             type="button"
             onClick={backToLogin}
-            className="inline-flex h-10 items-center border border-line-strong px-4 font-mono text-[0.72rem] tracking-[0.12em] uppercase transition-colors hover:bg-secondary"
+            className="inline-flex h-11 items-center border border-line-strong bg-card px-4 font-mono text-[0.7rem] tracking-[0.12em] uppercase transition-colors hover:bg-secondary"
           >
             回到登录页
           </button>

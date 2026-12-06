@@ -8,3 +8,6 @@ Thumbs.db
 .env.local
 .env.*.local
 supabase/.temp/
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/

@@ -56,7 +56,7 @@ export function PushForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className={cn("space-y-4", compact && "space-y-3.5")}>
+    <form onSubmit={handleSubmit} className={cn("space-y-5", compact && "space-y-4")}>
       <div className="space-y-1.5">
         <FieldLabel htmlFor="push-user">接收用户</FieldLabel>
         <select
@@ -77,7 +77,7 @@ export function PushForm({
       <div className="space-y-1.5">
         <div className="flex items-baseline justify-between">
           <FieldLabel htmlFor="push-title">链接名称</FieldLabel>
-          <span className="font-mono text-[0.62rem] text-muted-foreground">
+          <span className="font-mono text-[0.58rem] tabular-nums text-muted-foreground">
             {values.title.length}/{SUB_TITLE_MAX}
           </span>
         </div>
@@ -103,18 +103,18 @@ export function PushForm({
           autoComplete="off"
           inputMode="url"
         />
-        <p className="font-mono text-[0.6rem] tracking-[0.08em] text-muted-foreground">
+        <p className="font-mono text-[0.56rem] tracking-[0.1em] text-muted-foreground">
           需以 http:// 或 https:// 开头
         </p>
       </div>
 
       {error ? (
-        <p role="alert" className="border-l-2 border-destructive pl-2 text-sm text-destructive">
+        <p role="alert" className="border border-destructive/35 bg-destructive/5 px-3 py-2 text-sm leading-relaxed text-destructive">
           {error}
         </p>
       ) : null}
       {notice ? (
-        <p role="status" className="border-l-2 border-primary pl-2 text-sm text-primary">
+        <p role="status" className="border border-signal/35 bg-signal/5 px-3 py-2 text-sm leading-relaxed text-signal-text">
           {notice}
         </p>
       ) : null}

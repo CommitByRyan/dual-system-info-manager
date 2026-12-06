@@ -66,14 +66,14 @@ export function AccountDialogs({
 
   return (
     <Dialog open={mode !== null} onOpenChange={(next) => (!next && !busy ? onClose() : undefined)}>
-      <DialogContent className="max-w-md rounded-sm border border-line-strong p-0">
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+      <DialogContent className="max-w-md border border-line-strong bg-card p-0 shadow-[0_30px_80px_rgb(18_20_19_/_0.28)]">
+        <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-7">
           <DialogHeader className="space-y-1.5 text-left">
             <p className="label-mono">{isRename ? "RENAME / 改名" : "RESET / 重置"}</p>
             <DialogTitle className="font-display text-xl font-semibold text-ink">
               {isRename ? "修改用户名" : "重置登录密码"}
             </DialogTitle>
-            <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
+            <DialogDescription className="text-sm leading-relaxed text-archive-green">
               {isRename
                 ? "改名后该用户需使用新用户名登录，历史信息与订阅不受影响。"
                 : "重置后旧密码立即失效，请通过可靠渠道把新密码告知该用户。"}
@@ -107,7 +107,7 @@ export function AccountDialogs({
           </div>
 
           {error ? (
-            <p role="alert" className="border-l-2 border-destructive pl-2 text-sm text-destructive">
+            <p role="alert" className="border border-destructive/35 bg-destructive/5 px-3 py-2 text-sm leading-relaxed text-destructive">
               {error}
             </p>
           ) : null}

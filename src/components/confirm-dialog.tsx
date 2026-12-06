@@ -41,20 +41,20 @@ export function ConfirmDialog({
 
   return (
     <AlertDialog open={open} onOpenChange={(next) => (!next && !busy ? onCancel() : undefined)}>
-      <AlertDialogContent className="max-w-md rounded-sm border border-line-strong">
+      <AlertDialogContent className="max-w-md border border-line-strong bg-card shadow-[0_30px_80px_rgb(18_20_19_/_0.28)]">
         <AlertDialogHeader>
           <AlertDialogTitle className="font-display text-lg">{title}</AlertDialogTitle>
-          <AlertDialogDescription className="text-sm leading-relaxed text-muted-foreground">
+          <AlertDialogDescription className="text-sm leading-relaxed text-archive-green">
             {description}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {error ? (
-          <p role="alert" className="border-l-2 border-destructive pl-2 text-sm text-destructive">
+          <p role="alert" className="border border-destructive/35 bg-destructive/5 px-3 py-2 text-sm leading-relaxed text-destructive">
             {error}
           </p>
         ) : null}
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={busy} onClick={onCancel} className="rounded-sm">
+          <AlertDialogCancel disabled={busy} onClick={onCancel}>
             取消
           </AlertDialogCancel>
           <AlertDialogAction
@@ -63,7 +63,7 @@ export function ConfirmDialog({
               event.preventDefault();
               void handleConfirm();
             }}
-            className="rounded-sm bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
           >
             {busy ? "处理中…" : confirmLabel}
           </AlertDialogAction>

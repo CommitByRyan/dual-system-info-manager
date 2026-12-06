@@ -55,10 +55,10 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
 
   return (
     <ConsoleShell viewer={viewer} nav={ADMIN_NAV}>
-      <div className="space-y-7">
+      <div className="space-y-8">
         <Link
           to="/admin"
-          className="inline-flex items-center gap-1.5 font-mono text-[0.64rem] tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-primary"
+          className="inline-flex items-center gap-1.5 font-mono text-[0.6rem] tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-signal-text"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden />
           返回用户总览
@@ -67,7 +67,7 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
         {state.phase === "loading" ? <LoadingBlock label="正在读取用户资料" /> : null}
         {state.phase === "error" ? <ErrorState message={state.message} onRetry={reload} /> : null}
         {detail && !account ? (
-          <div className="rounded-sm border border-line-strong bg-card p-8 text-center">
+          <div className="border border-line-strong bg-card/85 p-8 text-center">
             <p className="label-mono">404 / 用户不存在</p>
             <p className="mt-3 font-display text-xl font-semibold text-ink">该用户已不存在</p>
             <p className="mx-auto mt-2 max-w-sm text-sm text-muted-foreground">
@@ -76,7 +76,7 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
             <div className="mt-5 flex justify-center">
               <Link
                 to="/admin"
-                className="inline-flex h-10 items-center bg-ink px-4 font-mono text-[0.7rem] tracking-[0.12em] text-background uppercase"
+                className="inline-flex h-11 items-center bg-ink px-4 font-mono text-[0.66rem] tracking-[0.12em] text-background uppercase hover:bg-signal"
               >
                 返回用户总览
               </Link>
@@ -104,18 +104,18 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
 
             <div className="flex flex-wrap items-center gap-3">
               <RoleBadge role={account.role} />
-              <span className="font-mono text-[0.64rem] tracking-[0.08em] text-muted-foreground">
+              <span className="font-mono text-[0.6rem] tracking-[0.08em] text-muted-foreground">
                 ID {account.id.slice(0, 8)}
               </span>
             </div>
 
             {notice ? (
-              <div role="status" className="flex items-center justify-between border-l-2 border-primary bg-primary/5 px-3 py-2">
-                <span className="font-mono text-[0.68rem] tracking-[0.08em] text-primary">{notice}</span>
+              <div role="status" className="flex items-center justify-between border border-signal/35 bg-signal/5 px-4 py-3">
+                <span className="font-mono text-[0.64rem] tracking-[0.08em] text-signal-text">{notice}</span>
                 <button
                   type="button"
                   onClick={() => setNotice(null)}
-                  className="font-mono text-[0.62rem] tracking-[0.12em] text-muted-foreground uppercase hover:text-foreground"
+                  className="font-mono text-[0.58rem] tracking-[0.12em] text-muted-foreground uppercase hover:text-foreground"
                 >
                   关闭
                 </button>
@@ -123,24 +123,24 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
             ) : null}
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <StatCard label="信息条目" value={detail.entries.length} hint="可代改与删除" accent />
-              <StatCard label="订阅链接" value={detail.subscriptions.length} hint="可删除或补充" />
+              <StatCard index="A" label="信息条目" value={detail.entries.length} hint="可代改与删除" accent />
+              <StatCard index="B" label="订阅链接" value={detail.subscriptions.length} hint="可删除或补充" />
             </div>
 
-            <section className="space-y-3">
+            <section className="space-y-4">
               <div className="flex items-end justify-between">
                 <div>
-                  <p className="label-mono">Section 01</p>
-                  <h2 className="mt-1 font-display text-xl font-semibold text-ink">该用户的信息</h2>
+                  <p className="label-mono">Section A / 信息</p>
+                  <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-ink">该用户的信息</h2>
                 </div>
-                <span className="font-mono text-[0.62rem] text-muted-foreground">{detail.entries.length} 条</span>
+                <span className="font-mono text-[0.58rem] text-muted-foreground">{detail.entries.length} 条</span>
               </div>
               {detail.entries.length === 0 ? (
-                <div className="rounded-sm border border-dashed border-line-strong px-5 py-6 text-center text-sm text-muted-foreground">
+                <div className="border border-dashed border-line-strong bg-card/60 px-5 py-6 text-center text-sm text-archive-green">
                   该用户还没有提交任何信息。
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-sm border border-border">
+                <div className="border border-line-strong bg-card/60">
                   {detail.entries.map((entry, index) => (
                     <EntryCard
                       key={entry.id}
@@ -154,13 +154,13 @@ export function AdminUserDetail({ viewer, userId }: { viewer: Viewer; userId: st
               )}
             </section>
 
-            <section className="space-y-3">
+            <section className="space-y-4">
               <div className="flex items-end justify-between">
                 <div>
-                  <p className="label-mono">Section 02</p>
-                  <h2 className="mt-1 font-display text-xl font-semibold text-ink">该用户的订阅</h2>
+                  <p className="label-mono">Section B / 订阅</p>
+                  <h2 className="mt-2 font-display text-xl font-semibold tracking-[-0.01em] text-ink">该用户的订阅</h2>
                 </div>
-                <span className="font-mono text-[0.62rem] text-muted-foreground">
+                <span className="font-mono text-[0.58rem] text-muted-foreground">
                   {detail.subscriptions.length} 条
                 </span>
               </div>

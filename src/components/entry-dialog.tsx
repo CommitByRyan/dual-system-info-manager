@@ -42,14 +42,14 @@ export function EntryDialog({
 
   return (
     <Dialog open={open} onOpenChange={(next) => (!next && !busy ? onClose() : undefined)}>
-      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-sm border border-line-strong p-0">
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+      <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto border border-line-strong bg-card p-0 shadow-[0_30px_80px_rgb(18_20_19_/_0.28)]">
+        <form onSubmit={handleSubmit} className="space-y-5 p-6 sm:p-7">
           <DialogHeader className="space-y-1.5 text-left">
             <p className="label-mono">{entry ? "EDIT / 修改" : "NEW / 新建"}</p>
             <DialogTitle className="font-display text-xl font-semibold text-ink">
               {entry ? "修改这条信息" : "记录一条新信息"}
             </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
+            <DialogDescription className="text-sm leading-relaxed text-archive-green">
               标题用于快速识别，内容支持多行；保存后更新时间会自动记录。
             </DialogDescription>
           </DialogHeader>
